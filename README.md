@@ -1,51 +1,16 @@
-# 🍽️ Restaurant Management Backend
+# 🍽️ Restaurant Management — C# ORM Task
 
-## 📌 Task haqqında
+## 📌 Task
 
-Bu layihədə **C# Backend + Entity Framework Core + SQL Server** istifadə edərək Restaurant Management System hazırlanmalıdır.
-
-Məqsəd bu mövzuları praktiki şəkildə təkrar etməkdir:
-
-- C# OOP
-- Classes & Interfaces
-- Collections
-- LINQ
-- Async / Await
-- Entity Framework Core
-- ORM
-- SQL Server
-- Database Relationships
-- DTO
-- Repository Pattern
-- Service Layer
-- Dependency Injection
-- CRUD
-- Pagination
-- Filtering & Sorting
-- Transactions
-- Exception Handling
-- Business Logic
-
-> ⚠️ Hazır kodu copy-paste etmək əvəzinə bütün hissələri özünüz yazmağa çalışın.
+C# və Entity Framework Core istifadə edərək **Restaurant Management System** hazırlayın.
 
 ---
 
-# 🛠️ Texnologiyalar
+## 1. Entity-lər
 
-- C#
-- .NET
-- Entity Framework Core
-- SQL Server
-- LINQ
-- Git / GitHub
+Aşağıdakı entity-ləri yaradın:
 
----
-
-# 📂 1. Entity-lər
-
-Aşağıdakı entity-ləri yaradın.
-
-## Restaurant
+### Restaurant
 
 ```text
 Id
@@ -56,7 +21,7 @@ CreatedAt
 IsActive
 ```
 
-## Category
+### Category
 
 ```text
 Id
@@ -64,7 +29,7 @@ Name
 Description
 ```
 
-## Product
+### Product
 
 ```text
 Id
@@ -77,7 +42,7 @@ CreatedAt
 IsActive
 ```
 
-## Customer
+### Customer
 
 ```text
 Id
@@ -88,7 +53,7 @@ Phone
 CreatedAt
 ```
 
-## Order
+### Order
 
 ```text
 Id
@@ -98,7 +63,7 @@ Status
 TotalAmount
 ```
 
-## OrderItem
+### OrderItem
 
 ```text
 Id
@@ -108,9 +73,7 @@ Quantity
 UnitPrice
 ```
 
-## OrderStatus
-
-Enum yaradın:
+### OrderStatus
 
 ```text
 Pending
@@ -122,68 +85,9 @@ Cancelled
 
 ---
 
-# 🔗 2. Database Relationships
+## 2. DTO-lar
 
-Aşağıdakı əlaqələri EF Core-da qurun:
-
-```text
-Category 1 -------- * Product
-
-Customer 1 -------- * Order
-
-Order 1 -------- * OrderItem
-
-Product 1 -------- * OrderItem
-```
-
-Navigation Properties əlavə edin.
-
----
-
-# 🗄️ 3. DbContext
-
-`AppDbContext` yaradın.
-
-Aşağıdakı `DbSet`-lər olmalıdır:
-
-```text
-Restaurant
-Category
-Product
-Customer
-Order
-OrderItem
-```
-
-`OnModelCreating()` istifadə edərək:
-
-- Primary Key
-- Foreign Key
-- Required fields
-- MaxLength
-- Decimal precision
-- Relationships
-- Delete behavior
-
-konfiqurasiya edin.
-
----
-
-# 🏗️ 4. Database
-
-EF Core Migration istifadə edərək SQL Server database yaradın.
-
-Migrations yaradın və database-i update edin.
-
-Database-də əlaqələrin düzgün qurulduğunu yoxlayın.
-
----
-
-# 📦 5. DTO-lar
-
-Entity-ləri birbaşa istifadə etmək əvəzinə DTO-lar yaradın.
-
-Minimum aşağıdakılar olmalıdır:
+Aşağıdakı DTO-ları yaradın:
 
 ```text
 CreateProductDto
@@ -203,23 +107,9 @@ OrderResponseDto
 OrderItemResponseDto
 ```
 
-`ProductResponseDto` daxilində ən azı:
-
-```text
-Id
-Name
-Price
-Stock
-CategoryName
-```
-
-qaytarılmalıdır.
-
 ---
 
-# 🗂️ 6. Repository Layer
-
-Repository Pattern istifadə edin.
+## 3. Repository Layer
 
 Aşağıdakı repository-ləri yaradın:
 
@@ -247,18 +137,11 @@ UpdateAsync()
 DeleteAsync()
 ```
 
-İstəyə görə Generic Repository də əlavə edə bilərsiniz:
-
-```text
-IGenericRepository<T>
-GenericRepository<T>
-```
-
 ---
 
-# ⚙️ 7. Service Layer
+## 4. Service Layer
 
-Service layer yaradın:
+Aşağıdakı service-ləri yaradın:
 
 ```text
 IProductService
@@ -276,11 +159,9 @@ OrderService
 
 Business logic Service Layer-də yerləşməlidir.
 
-Repository daxilində business logic yazmayın.
-
 ---
 
-# 🍕 8. Product CRUD
+## 5. Product CRUD
 
 Product üçün tam CRUD hazırlayın:
 
@@ -292,18 +173,11 @@ Update
 Delete
 ```
 
-Product yaradılarkən:
-
-- Name boş ola bilməz
-- Price 0-dan böyük olmalıdır
-- Stock mənfi ola bilməz
-- Category mövcud olmalıdır
-
 ---
 
-# 🔎 9. Product Filtering
+## 6. Product Filtering
 
-Product-lər üçün aşağıdakı filter-ləri dəstəkləyin:
+Aşağıdakı filter-ləri dəstəkləyin:
 
 ```text
 categoryId
@@ -312,18 +186,9 @@ maxPrice
 search
 ```
 
-Məsələn:
-
-```text
-categoryId = 2
-minPrice = 10
-maxPrice = 50
-search = pizza
-```
-
 ---
 
-# ↕️ 10. Sorting
+## 7. Sorting
 
 Aşağıdakı sort seçimlərini əlavə edin:
 
@@ -336,20 +201,16 @@ Name Descending
 
 ---
 
-# 📄 11. Pagination
+## 8. Pagination
 
-Product-lər üçün pagination yaradın.
-
-Məsələn:
+Product pagination yaradın:
 
 ```text
-page = 2
-pageSize = 10
+page
+pageSize
 ```
 
-Nəticədə yalnız həmin səhifənin məlumatları qaytarılmalıdır.
-
-Response-da aşağıdakı məlumatların olması tövsiyə olunur:
+Response:
 
 ```text
 Items
@@ -361,98 +222,44 @@ TotalPages
 
 ---
 
-# 🧠 12. LINQ Tasks
+## 9. LINQ
 
 Database-də minimum **30 Product** yaradın.
 
-Aşağıdakı LINQ query-ləri yazın:
+Aşağıdakı LINQ query-lərini yazın:
 
-### Task 1
-
-Qiyməti 10-dan böyük olan məhsulları tapın.
-
-### Task 2
-
-Stock-u 0 olan məhsulları tapın.
-
-### Task 3
-
-Ən bahalı 5 məhsulu tapın.
-
-### Task 4
-
-Ən ucuz 5 məhsulu tapın.
-
-### Task 5
-
-Adında `"pizza"` keçən məhsulları tapın.
-
-### Task 6
-
-Category-yə görə Product sayını hesablayın.
-
-### Task 7
-
-Orta Product qiymətini hesablayın.
-
-### Task 8
-
-Ən bahalı Product-u tapın.
-
-### Task 9
-
-Hər Category üçün:
-
-```text
-CategoryName
-ProductCount
-AveragePrice
-```
-
-qaytarın.
-
-### Task 10
-
-Yalnız lazım olan məlumatları `Select()` istifadə edərək qaytarın.
+1. Qiyməti 10-dan böyük Product-ları tapın.
+2. Stock-u 0 olan Product-ları tapın.
+3. Ən bahalı 5 Product-u tapın.
+4. Ən ucuz 5 Product-u tapın.
+5. Adında `"pizza"` keçən Product-ları tapın.
+6. Category-yə görə Product sayını hesablayın.
+7. Orta Product qiymətini hesablayın.
+8. Ən bahalı Product-u tapın.
+9. Hər Category üçün `CategoryName`, `ProductCount`, `AveragePrice` qaytarın.
+10. `Select()` istifadə edərək yalnız lazım olan məlumatları qaytarın.
 
 ---
 
-# 🛒 13. Order Sistemi
+## 10. Order Sistemi
 
 Customer yeni Order yarada bilməlidir.
 
-Məsələn:
+Order yaradılarkən:
 
-```text
-CustomerId = 1
-
-Products:
-
-ProductId = 5
-Quantity = 2
-
-ProductId = 8
-Quantity = 1
-
-ProductId = 10
-Quantity = 3
-```
-
-Backend aşağıdakı işləri özü görməlidir:
-
-1. Customer mövcuddurmu?
-2. Product-lar mövcuddurmu?
-3. Stock kifayətdirmi?
-4. Product qiymətlərini database-dən götürün.
-5. Order yaradın.
-6. OrderItem yaradın.
-7. UnitPrice-i database-dəki qiymətdən götürün.
-8. TotalAmount hesablayın.
-9. Stock-u azaldın.
+- Customer mövcudluğunu yoxlayın.
+- Product-ların mövcudluğunu yoxlayın.
+- Stock-u yoxlayın.
+- Product qiymətlərini database-dən götürün.
+- Order yaradın.
+- OrderItem-ları yaradın.
+- UnitPrice-i database-dən götürün.
+- TotalAmount hesablayın.
+- Stock-u azaldın.
 
 ---
 
-# 💰 14. Order Total
+## 11. Order Total
 
 Məsələn:
 
@@ -460,25 +267,17 @@ Məsələn:
 Pizza     12 AZN × 2 = 24 AZN
 Burger     8 AZN × 1 = 8 AZN
 Cola       2 AZN × 3 = 6 AZN
-```
 
-Nəticə:
-
-```text
 Total = 38 AZN
 ```
 
-⚠️ `TotalAmount` client tərəfindən göndərilməməlidir.
+`TotalAmount` client tərəfindən göndərilməməlidir.
 
 Backend özü hesablamalıdır.
 
 ---
 
-# 📦 15. Stock Management
-
-Order yaradılarkən Product stock-u azaldılmalıdır.
-
-Məsələn:
+## 12. Stock Management
 
 ```text
 Stock = 10
@@ -491,22 +290,11 @@ Order-dan sonra:
 Stock = 7
 ```
 
-Əgər:
-
-```text
-Stock = 2
-Quantity = 5
-```
-
-olarsa order yaradılmamalıdır.
-
-Müvafiq exception qaytarılmalıdır.
+Stock kifayət etmirsə Order yaradılmamalıdır.
 
 ---
 
-# 🔄 16. Order Status
-
-Order status dəyişdirilməsi üçün business logic yazın.
+## 13. Order Status
 
 Normal flow:
 
@@ -520,17 +308,17 @@ Ready
 Completed
 ```
 
-`Completed` olan Order yenidən `Pending` vəziyyətinə qaytarıla bilməz.
+Business rule-lar yaradın.
+
+`Completed` olan Order yenidən `Pending` vəziyyətinə qaytarılmamalıdır.
 
 `Cancelled` üçün də uyğun business rule yaradın.
 
 ---
 
-# 🔐 17. Transaction
+## 14. Transaction
 
-Order yaradılarkən bütün əməliyyatlar transaction daxilində aparılmalıdır.
-
-Məsələn:
+Order yaradılarkən bütün əməliyyatlar transaction daxilində aparılmalıdır:
 
 ```text
 Create Order
@@ -544,13 +332,13 @@ Calculate Total
 Save Changes
 ```
 
-Əməliyyatlardan biri uğursuz olarsa, bütün dəyişikliklər rollback edilməlidir.
+Əməliyyatlardan biri uğursuz olarsa bütün dəyişikliklər rollback edilməlidir.
 
 ---
 
-# 🔗 18. Order Details
+## 15. Order Details
 
-Bir Order haqqında məlumat tələb edildikdə:
+Order haqqında aşağıdakı məlumatları qaytarın:
 
 ```text
 Order Id
@@ -563,31 +351,13 @@ UnitPrice
 TotalAmount
 ```
 
-qaytarılmalıdır.
-
-Məsələn:
-
-```text
-Order Id: 15
-Customer: Ali Veli
-Status: Preparing
-
-Pizza       x2    24 AZN
-Burger      x1     8 AZN
-Cola        x3     6 AZN
-
-Total: 38 AZN
-```
-
-Burada `Include()` / `ThenInclude()` və ya `Select()` projection istifadə edin.
+`Include()` / `ThenInclude()` və ya `Select()` projection istifadə edin.
 
 ---
 
-# 🔄 19. Async / Await
+## 16. Async / Await
 
-Database ilə əlaqəli bütün əməliyyatlar asynchronous olmalıdır.
-
-Məsələn:
+Database əməliyyatlarında asynchronous metodlardan istifadə edin:
 
 ```text
 ToListAsync()
@@ -598,13 +368,11 @@ CountAsync()
 SaveChangesAsync()
 ```
 
-istifadə edin.
-
 ---
 
-# 💉 20. Dependency Injection
+## 17. Dependency Injection
 
-Aşağıdakı dependency-ləri DI ilə qeydiyyatdan keçirin:
+DI ilə qeydiyyatdan keçirin:
 
 ```text
 DbContext
@@ -614,19 +382,13 @@ Services
 
 Constructor Injection istifadə edin.
 
-Service daxilində:
-
-```text
-new ProductRepository(...)
-```
-
-kimi manual object creation etməyin.
+Manual object creation etməyin.
 
 ---
 
-# ❌ 21. Exception Handling
+## 18. Exception Handling
 
-Aşağıdakı custom exception-ları yaratmağınız tövsiyə olunur:
+Aşağıdakı custom exception-ları yaradın:
 
 ```text
 NotFoundException
@@ -635,31 +397,15 @@ InsufficientStockException
 InvalidOrderStatusException
 ```
 
-Məsələn:
-
-```text
-Product not found
-Customer not found
-Category not found
-Insufficient stock
-Invalid order status
-```
-
-və s.
-
 ---
 
-# 🗑️ 22. Soft Delete
+## 19. Soft Delete
 
-Product silinəndə database-dən fiziki olaraq silinməməlidir.
-
-Əvəzinə:
+Product silinərkən fiziki silinməməlidir:
 
 ```text
 IsActive = false
 ```
-
-edilməlidir.
 
 Normal Product query-lərində yalnız:
 
@@ -667,131 +413,7 @@ Normal Product query-lərində yalnız:
 IsActive == true
 ```
 
-olan məhsullar göstərilməlidir.
-
-Əlavə olaraq deleted products üçün ayrıca query yaradıla bilər.
+olan Product-lar göstərilməlidir.
 
 ---
 
-# 📐 23. Project Structure
-
-Layihəni aşağıdakı struktura yaxın qurun:
-
-```text
-RestaurantManagement
-│
-├── Domain
-│   ├── Entities
-│   ├── Enums
-│   └── Exceptions
-│
-├── Application
-│   ├── DTOs
-│   ├── Interfaces
-│   └── Services
-│
-├── Infrastructure
-│   ├── Data
-│   │   └── AppDbContext
-│   └── Repositories
-│
-└── Presentation
-```
-
----
-
-# ⭐ Bonus Tasks
-
-Əsas taskları bitirənlər əlavə olaraq:
-
-### Bonus 1
-
-Global Exception Handler əlavə edin.
-
-### Bonus 2
-
-FluentValidation istifadə edin.
-
-### Bonus 3
-
-AutoMapper əlavə edin.
-
-### Bonus 4
-
-Pagination üçün reusable generic response yaradın:
-
-```text
-PagedResult<T>
-```
-
-### Bonus 5
-
-Repository-də specification/filter məntiqi tətbiq edin.
-
-### Bonus 6
-
-Unit Test yazın:
-
-```text
-ProductService
-OrderService
-```
-
-üçün ən azı bir neçə test.
-
----
-
-# ✅ Requirements
-
-Layihədə aşağıdakılar mütləq istifadə olunmalıdır:
-
-- [ ] C# OOP
-- [ ] Interfaces
-- [ ] LINQ
-- [ ] Async/Await
-- [ ] EF Core
-- [ ] SQL Server
-- [ ] Code First
-- [ ] Migrations
-- [ ] Relationships
-- [ ] DTO
-- [ ] Repository
-- [ ] Service Layer
-- [ ] Dependency Injection
-- [ ] CRUD
-- [ ] Filtering
-- [ ] Sorting
-- [ ] Pagination
-- [ ] Order Business Logic
-- [ ] Stock Management
-- [ ] Transaction
-- [ ] Exception Handling
-- [ ] Soft Delete
-
----
-
-# 🎯 Final Goal
-
-Task tamamlandıqda sistem aşağıdakı axını dəstəkləməlidir:
-
-```text
-Customer
-   ↓
-Create Order
-   ↓
-Select Products
-   ↓
-Check Stock
-   ↓
-Calculate Total
-   ↓
-Create OrderItems
-   ↓
-Decrease Stock
-   ↓
-Save Transaction
-   ↓
-Order Created
-```
-
-Bu layihə tamamlandıqdan sonra **ASP.NET Core MVC** mərhələsinə keçə bilərsiniz.
