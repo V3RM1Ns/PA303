@@ -1,558 +1,797 @@
+# 🍽️ Restaurant Management Backend
+
+## 📌 Task haqqında
+
+Bu layihədə **C# Backend + Entity Framework Core + SQL Server** istifadə edərək Restaurant Management System hazırlanmalıdır.
+
+Məqsəd bu mövzuları praktiki şəkildə təkrar etməkdir:
+
+- C# OOP
+- Classes & Interfaces
+- Collections
+- LINQ
+- Async / Await
+- Entity Framework Core
+- ORM
+- SQL Server
+- Database Relationships
+- DTO
+- Repository Pattern
+- Service Layer
+- Dependency Injection
+- CRUD
+- Pagination
+- Filtering & Sorting
+- Transactions
+- Exception Handling
+- Business Logic
+
+> ⚠️ Hazır kodu copy-paste etmək əvəzinə bütün hissələri özünüz yazmağa çalışın.
 
 ---
 
-## Task 1 — Live Character Counter
+# 🛠️ Texnologiyalar
 
-**Difficulty:** Easy
-
-Bir `textarea` və character counter yarat.
-
-**Requirements:**
-- Maksimum 200 simvol qəbul edilməlidir.
-- İstifadəçi yazdıqca simvolların sayı yenilənməlidir.
-- Qalan simvol sayı göstərilməlidir.
-- 180 simvoldan sonra xəbərdarlıq göstərilməlidir.
-- Limit dolduqda əlavə yazı qəbul edilməməlidir.
-
-**Events:** `input`
-
-## Task 2 — Password Strength Checker
-
-**Difficulty:** Easy
-
-İstifadəçinin daxil etdiyi password-un gücünü yoxlayan sistem yarat.
-
-**Requirements:**
-- Minimum 8 simvol olmalıdır.
-- Ən azı bir böyük hərf olmalıdır.
-- Ən azı bir kiçik hərf olmalıdır.
-- Ən azı bir rəqəm olmalıdır.
-- Ən azı bir xüsusi simvol olmalıdır.
-- Password gücünü Weak, Medium və Strong olaraq göstər.
-
-**Events:** `input`, `focus`, `blur`
-
-## Task 3 — Select Event Handler
-
-**Difficulty:** Easy
-
-İstifadəçinin seçdiyi ölkəyə əsasən şəhərləri göstərən sistem yarat.
-
-**Requirements:**
-- Country select elementi yarat.
-- Azerbaijan, Turkey və Germany seçimləri olsun.
-- Ölkə seçildikdə ikinci select-də uyğun şəhərlər göstərilsin.
-- Ölkə seçilmədikdə şəhər select-i deaktiv olsun.
-- Hər iki seçim ekranda göstərilsin.
-
-**Events:** `change`
-
-## Task 4 — Email Validation
-
-**Difficulty:** Medium
-
-Email ünvanını real-time yoxlayan sistem yarat.
-
-**Requirements:**
-- Email input yarat.
-- Email formatını yoxla.
-- Yanlış formatda error mesajı göstər.
-- Düzgün formatda success mesajı göstər.
-- Input boş olduqda validation mesajını təmizlə.
-- Email yoxlaması üçün Regular Expression istifadə et.
-
-**Events:** `input`, `blur`
-
-## Task 5 — Registration Form
-
-**Difficulty:** Medium
-
-Sadə qeydiyyat formu yarat.
-
-**Inputs:**
-- Full Name
-- Email
-- Password
-- Confirm Password
-
-**Requirements:**
-- Bütün sahələr doldurulmalıdır.
-- Full Name minimum 3 simvol olmalıdır.
-- Email düzgün formatda olmalıdır.
-- Password minimum 8 simvol olmalıdır.
-- Password və Confirm Password eyni olmalıdır.
-- Submit zamanı səhifə yenilənməməlidir.
-- Uğurlu qeydiyyatda məlumatları ekranda göstər.
-
-**Events:** `submit`, `input`
-
-## Task 6 — Keyboard Event Tracker
-
-**Difficulty:** Medium
-
-Klaviatura fəaliyyətini izləyən sistem yarat.
-
-**Requirements:**
-- Bir textarea yarat.
-- Son basılan düymənin adını göstər.
-- Ümumi basılan düymələrin sayını hesabla.
-- Enter basıldıqda xüsusi mesaj göstər.
-- Escape basıldıqda textarea-nı təmizlə.
-- Ctrl + Enter basıldıqda mesajın göndərildiyini göstər.
-
-**Events:** `keydown`, `keyup`
-
-## Task 7 — Dynamic Price Calculator
-
-**Difficulty:** Medium
-
-Məhsul qiymətini və sayını hesablayan sistem yarat.
-
-**Inputs:**
-- Product Price
-- Quantity
-- Discount (%)
-
-**Requirements:**
-- Total Price avtomatik hesablanmalıdır.
-- Discount tətbiq edilməlidir.
-- Discount 0–100 arasında olmalıdır.
-- Qiymət və quantity mənfi ola bilməz.
-- Quantity yalnız tam ədəd olmalıdır.
-- Final Price göstərilməlidir.
-
-**Formula:**
-
-Final Price = (Price × Quantity) × (1 - Discount / 100)
-
-**Events:** `input`, `change`
-
-## Task 8 — Multi-Field Form Validator
-
-**Difficulty:** Hard
-
-Çoxsaylı input-ları yoxlayan validation sistemi yarat.
-
-**Inputs:**
-- Username
-- Email
-- Phone Number
-- Password
-- Confirm Password
-
-**Requirements:**
-- Username 5–15 simvol arasında olmalıdır.
-- Username yalnız hərf, rəqəm və underscore qəbul etməlidir.
-- Email düzgün formatda olmalıdır.
-- Phone Number yalnız rəqəmlərdən ibarət olmalıdır və 10 rəqəm olmalıdır.
-- Password minimum 8 simvol olmalıdır.
-- Password ən azı bir böyük hərf, bir rəqəm və bir xüsusi simvol saxlamalıdır.
-- Hər input üçün ayrıca error mesajı göstərilməlidir.
-- Bütün validation-lar uğurlu olduqda Submit aktivləşdirilməlidir.
-
-**Events:** `input`, `blur`, `submit`
-
-## Task 9 — Dynamic Form Generator
-
-**Difficulty:** Hard
-
-İstifadəçinin seçiminə əsasən dinamik form yaradan sistem qur.
-
-**Requirements:**
-- Select vasitəsilə form növü seçilsin.
-- Seçimlər: Login, Registration, Contact.
-- Login seçildikdə Email və Password input-ları yaradılsın.
-- Registration seçildikdə Full Name, Email, Password və Confirm Password yaradılsın.
-- Contact seçildikdə Name, Email və Message yaradılsın.
-- Form dəyişdikdə əvvəlki input-lar silinsin.
-- Submit zamanı seçilmiş formun məlumatları göstərilsin.
-- Yaradılan input-lar üçün validation tətbiq edilsin.
-
-**Events:** `change`, `submit`, `input`
-
-## Task 10 — Complete Registration System
-
-**Difficulty:** Very Hard
-
-Real qeydiyyat sisteminə bənzər interaktiv form yarat.
-
-**Inputs:**
-- First Name
-- Last Name
-- Email
-- Phone Number
-- Date of Birth
-- Gender
-- Password
-- Confirm Password
-- Terms & Conditions Checkbox
-
-**Requirements:**
-- Bütün məcburi sahələr yoxlanılmalıdır.
-- First Name və Last Name minimum 2 simvol olmalıdır.
-- Email unikal olmalıdır (mövcud istifadəçilər massivində yoxla).
-- Phone Number düzgün formatda olmalıdır.
-- Date of Birth əsasında istifadəçinin yaşı hesablanmalıdır.
-- İstifadəçi minimum 18 yaşında olmalıdır.
-- Gender seçimi məcburi olmalıdır.
-- Password bütün təhlükəsizlik şərtlərinə cavab verməlidir.
-- Confirm Password uyğun olmalıdır.
-- Terms & Conditions qəbul edilməlidir.
-- Bütün validation-lar uğurlu olmadıqda Submit işləməməlidir.
-- Qeydiyyat uğurlu olduqda istifadəçi məlumatlarını ekranda göstər.
-- Form uğurla göndərildikdən sonra bütün input-ları təmizlə.
-- Eyni email ilə ikinci dəfə qeydiyyata icazə vermə.
-
-**Events:** `input`, `change`, `blur`, `focus`, `submit`
-
----
-# Task 11 — Live Username Availability
-
-**Difficulty:** Medium
-
-Username daxil edilərkən onun uyğunluğunu və mövcud olub-olmadığını yoxlayan sistem yarat.
-
-**Requirements:**
-- Username input yarat.
-- Minimum 5, maksimum 15 simvol qəbul etsin.
-- Yalnız hərf, rəqəm və `_` qəbul edilsin.
-- Username hər dəfə dəyişdikdə validation işləsin.
-- Mövcud username-lər massivdə saxlanılsın.
-- Username massivdə varsa `Username already taken` mesajı göstərilsin.
-- Mövcud deyilsə `Username available` mesajı göstərilsin.
-- Boş input olduqda mesaj təmizlənsin.
-
-**Events:** `input`, `focus`, `blur`
+- C#
+- .NET
+- Entity Framework Core
+- SQL Server
+- LINQ
+- Git / GitHub
 
 ---
 
-# Task 12 — Password & Confirm Password
+# 📂 1. Entity-lər
 
-**Difficulty:** Medium
+Aşağıdakı entity-ləri yaradın.
 
-Password və Confirm Password sahələrinin uyğunluğunu yoxlayan sistem yarat.
-
-**Inputs:**
-- Password
-- Confirm Password
-
-**Requirements:**
-- Password minimum 8 simvol olmalıdır.
-- Confirm Password daxil edilərkən iki password müqayisə edilməlidir.
-- Eyni olduqda success mesajı göstər.
-- Fərqli olduqda error mesajı göstər.
-- Password boş olduqda validation mesajı göstərilməsin.
-- Password visibility üçün checkbox yarat.
-- Checkbox aktiv olduqda hər iki password görünən olsun.
-- Checkbox deaktiv olduqda password-lar gizlənsin.
-
-**Events:** `input`, `change`, `focus`, `blur`
-
----
-
-# Task 13 — Dynamic Character Limit
-
-**Difficulty:** Medium
-
-İstifadəçinin seçdiyi limitə əsasən textarea üçün character counter yarat.
-
-**Requirements:**
-- Bir textarea yarat.
-- Select daxilində aşağıdakı limitlər olsun:
-  - 50
-  - 100
-  - 200
-  - 500
-- Select dəyişdikdə character limit dəyişsin.
-- İstifadəçinin yazdığı simvolların sayı göstərilsin.
-- Qalan simvol sayı göstərilsin.
-- Limitdən artıq yazmağa icazə verilməsin.
-- Limitə yaxınlaşdıqda warning göstərilsin.
-- Limit dəyişdirildikdə mövcud mətn yeni limitə uyğun yoxlanılsın.
-
-**Events:** `input`, `change`
-
----
-
-# Task 14 — Shopping Cart Quantity Controller
-
-**Difficulty:** Hard
-
-Məhsulun sayını artırıb-azaldan və ümumi qiyməti hesablayan sistem yarat.
-
-**Requirements:**
-- Product Price göstər.
-- Quantity input yarat.
-- `+` və `-` button-ları yarat.
-- `+` klikləndikdə quantity 1 artsın.
-- `-` klikləndikdə quantity 1 azalsın.
-- Quantity 1-dən aşağı düşməsin.
-- Quantity input-a birbaşa yazıla bilsin.
-- Mənfi və yanlış qiymətlər qəbul edilməsin.
-- Total Price avtomatik hesablansın.
-
-**Formula:**
+## Restaurant
 
 ```text
-Total Price = Product Price × Quantity
+Id
+Name
+Address
+Phone
+CreatedAt
+IsActive
 ```
 
-**Events:** `click`, `input`
-
----
-
-# Task 15 — Search & Filter Products
-
-**Difficulty:** Hard
-
-Axtarış input-u və category select istifadə edərək məhsulları filter edən sistem yarat.
-
-**Requirements:**
-- JavaScript array daxilində ən azı 10 məhsul saxla.
-- Hər məhsulun:
-  - id
-  - name
-  - category
-  - price
-  məlumatları olsun.
-- Search input yarat.
-- Category select yarat.
-- Search yazıldıqca məhsullar filterlənsin.
-- Category dəyişdikdə məhsullar filterlənsin.
-- Search + category birlikdə işləməlidir.
-- Nəticə olmadıqda `No products found` göstər.
-- Məhsul sayı ekranda göstərilsin.
-- Filter nəticələri DOM-a dinamik əlavə edilsin.
-
-**Events:** `input`, `change`
-
----
-
-# Task 16 — Form Progress Indicator
-
-**Difficulty:** Hard
-
-Qeydiyyat formunda istifadəçinin neçə sahəni tamamladığını göstərən progress sistemi yarat.
-
-**Inputs:**
-- Full Name
-- Email
-- Phone
-- Password
-- Confirm Password
-
-**Requirements:**
-- Hər input ayrıca yoxlanılsın.
-- Düzgün doldurulmuş hər input üçün progress artsın.
-- Məsələn:
-  - 1/5
-  - 2/5
-  - 3/5
-  - 4/5
-  - 5/5
-- Progress bar yarat.
-- Bütün sahələr düzgün olduqda progress `100%` olsun.
-- Password və Confirm Password uyğunluğu yoxlanılsın.
-- Error olan sahələr istifadəçiyə bildirilsin.
-- Submit yalnız bütün validation-lar uğurlu olduqda işləsin.
-
-**Events:** `input`, `blur`, `submit`
-
----
-
-# Task 17 — Auto Save Form
-
-**Difficulty:** Very Hard
-
-Form məlumatlarını istifadəçi yazdıqca avtomatik yadda saxlayan sistem yarat.
-
-**Inputs:**
-- Full Name
-- Email
-- Phone
-- Message
-
-**Requirements:**
-- İstifadəçi input-lara məlumat daxil etdikcə məlumatları `localStorage`-a yaz.
-- Səhifə refresh olduqda əvvəlki məlumatlar geri yüklənsin.
-- `Clear Form` button yarat.
-- Clear Form klikləndikdə:
-  - input-lar təmizlənsin;
-  - localStorage məlumatları silinsin.
-- `Saved` status mesajı göstər.
-- Son save vaxtını ekranda göstər.
-- Form submit edildikdə məlumatlar göstərilsin.
-- Submit-dən sonra localStorage təmizlənsin.
-
-**Events:** `input`, `click`, `submit`
-
----
-
-# Task 18 — Multi-Step Registration Form
-
-**Difficulty:** Very Hard
-
-Qeydiyyat prosesini bir neçə mərhələyə bölən form yarat.
-
-**Step 1 — Personal Information**
-- First Name
-- Last Name
-- Date of Birth
-
-**Step 2 — Account Information**
-- Email
-- Username
-- Password
-
-**Step 3 — Confirmation**
-- Terms & Conditions
-- Registration Summary
-
-**Requirements:**
-- İlk açılışda yalnız Step 1 göstərilsin.
-- `Next` button ilə növbəti mərhələyə keçilsin.
-- `Back` button ilə əvvəlki mərhələyə qayıtmaq mümkün olsun.
-- Növbəti mərhələyə keçməzdən əvvəl mövcud step validation edilsin.
-- Validation uğursuzdursa keçid edilməsin.
-- Son step-də bütün məlumatların summary-si göstərilsin.
-- `Register` button olsun.
-- Registration uğurlu olduqda success mesajı göstərilsin.
-- Form tamamlandıqdan sonra bütün sahələr təmizlənsin.
-
-**Events:** `click`, `input`, `change`, `submit`
-
----
-
-# Task 19 — Dynamic Invoice Generator
-
-**Difficulty:** Very Hard
-
-İstifadəçinin məhsul əlavə edə bildiyi dinamik invoice sistemi yarat.
-
-**Requirements:**
-- Product Name input yarat.
-- Product Price input yarat.
-- Quantity input yarat.
-- `Add Product` button yarat.
-- Button klikləndikdə məhsul invoice-a əlavə edilsin.
-- Hər məhsul üçün göstər:
-  - Product Name
-  - Price
-  - Quantity
-  - Total
-  - Remove button
-- `Remove` klikləndikdə məhsul silinsin.
-- Məhsulların ümumi qiyməti hesablansın.
-- Discount input yarat.
-- Discount tətbiq edilsin.
-- Final Total göstərilsin.
-- Invoice boş olduqda `No products added` göstərilsin.
-- Məhsul əlavə edildikdən sonra input-lar təmizlənsin.
-
-**Formula:**
+## Category
 
 ```text
-Product Total = Price × Quantity
-
-Subtotal = bütün Product Total-ların cəmi
-
-Final Total = Subtotal - Discount
+Id
+Name
+Description
 ```
 
-**Events:** `click`, `input`, `change`
-
----
-
-# Task 20 — Complete Interactive Form Dashboard
-
-**Difficulty:** Extreme
-
-Bütün əvvəlki tapşırıqlarda öyrəndiyin event-ləri bir sistemdə birləşdirən mini form dashboard yarat.
-
-**Inputs:**
-- First Name
-- Last Name
-- Username
-- Email
-- Phone
-- Date of Birth
-- Gender
-- Password
-- Confirm Password
-- Country
-- City
-- Bio
-- Terms & Conditions
-
-**Requirements:**
-
-### Personal Information
-- First Name minimum 2 simvol olmalıdır.
-- Last Name minimum 2 simvol olmalıdır.
-- Date of Birth əsasında yaş hesablanmalıdır.
-- Yaş minimum 18 olmalıdır.
-- Gender seçimi məcburi olsun.
-
-### Account Information
-- Username 5–15 simvol arasında olmalıdır.
-- Username yalnız hərf, rəqəm və `_` qəbul etsin.
-- Username mövcud username-lərlə müqayisə edilsin.
-- Email Regular Expression ilə yoxlanılsın.
-- Password minimum 8 simvol olsun.
-- Password ən azı:
-  - böyük hərf;
-  - kiçik hərf;
-  - rəqəm;
-  - xüsusi simvol
-  saxlasın.
-- Confirm Password Password ilə eyni olsun.
-
-### Location
-- Country select yarat.
-- Country seçimindən asılı olaraq City select dinamik dəyişsin.
-- Country seçilməyibsə City deaktiv olsun.
-
-### Bio
-- Textarea yarat.
-- Maksimum 300 simvol qəbul etsin.
-- Character counter göstər.
-- 250 simvoldan sonra warning göstər.
-
-### Terms
-- Terms & Conditions checkbox məcburi olsun.
-
-### Validation
-- Hər input üçün ayrıca error mesajı göstər.
-- Düzgün input üçün success vəziyyəti göstər.
-- Bütün validation-lar uğurlu olduqda Submit aktivləşsin.
-- Validation uğursuzdursa Submit işləməsin.
-
-### Dashboard
-Formun yanında və ya altında real-time statistikalar göstər:
+## Product
 
 ```text
-Completed Fields: 8/12
-Password Strength: Strong
-Age: 21
-Username: Available
-Email: Valid
-Characters: 125/300
-Form Completion: 75%
+Id
+Name
+Description
+Price
+Stock
+CategoryId
+CreatedAt
+IsActive
 ```
 
-### Submit
-- Submit zamanı səhifə yenilənməsin.
-- Bütün məlumatları Registration Summary formasında göstər.
-- Success mesajı göstər.
-- Form məlumatlarını `localStorage`-a yadda saxla.
-- Refresh etdikdə məlumatları geri yüklə.
-- `Reset` button yarat.
-- Reset klikləndikdə:
-  - bütün input-lar təmizlənsin;
-  - validation mesajları silinsin;
-  - localStorage təmizlənsin;
-  - dashboard sıfırlansın.
+## Customer
 
-**Events:** `input`, `change`, `blur`, `focus`, `click`, `keydown`, `submit`
+```text
+Id
+FirstName
+LastName
+Email
+Phone
+CreatedAt
+```
+
+## Order
+
+```text
+Id
+CustomerId
+OrderDate
+Status
+TotalAmount
+```
+
+## OrderItem
+
+```text
+Id
+OrderId
+ProductId
+Quantity
+UnitPrice
+```
+
+## OrderStatus
+
+Enum yaradın:
+
+```text
+Pending
+Preparing
+Ready
+Completed
+Cancelled
+```
 
 ---
+
+# 🔗 2. Database Relationships
+
+Aşağıdakı əlaqələri EF Core-da qurun:
+
+```text
+Category 1 -------- * Product
+
+Customer 1 -------- * Order
+
+Order 1 -------- * OrderItem
+
+Product 1 -------- * OrderItem
+```
+
+Navigation Properties əlavə edin.
+
+---
+
+# 🗄️ 3. DbContext
+
+`AppDbContext` yaradın.
+
+Aşağıdakı `DbSet`-lər olmalıdır:
+
+```text
+Restaurant
+Category
+Product
+Customer
+Order
+OrderItem
+```
+
+`OnModelCreating()` istifadə edərək:
+
+- Primary Key
+- Foreign Key
+- Required fields
+- MaxLength
+- Decimal precision
+- Relationships
+- Delete behavior
+
+konfiqurasiya edin.
+
+---
+
+# 🏗️ 4. Database
+
+EF Core Migration istifadə edərək SQL Server database yaradın.
+
+Migrations yaradın və database-i update edin.
+
+Database-də əlaqələrin düzgün qurulduğunu yoxlayın.
+
+---
+
+# 📦 5. DTO-lar
+
+Entity-ləri birbaşa istifadə etmək əvəzinə DTO-lar yaradın.
+
+Minimum aşağıdakılar olmalıdır:
+
+```text
+CreateProductDto
+UpdateProductDto
+ProductResponseDto
+
+CreateCategoryDto
+UpdateCategoryDto
+CategoryResponseDto
+
+CreateCustomerDto
+UpdateCustomerDto
+CustomerResponseDto
+
+CreateOrderDto
+OrderResponseDto
+OrderItemResponseDto
+```
+
+`ProductResponseDto` daxilində ən azı:
+
+```text
+Id
+Name
+Price
+Stock
+CategoryName
+```
+
+qaytarılmalıdır.
+
+---
+
+# 🗂️ 6. Repository Layer
+
+Repository Pattern istifadə edin.
+
+Aşağıdakı repository-ləri yaradın:
+
+```text
+IProductRepository
+ProductRepository
+
+ICategoryRepository
+CategoryRepository
+
+ICustomerRepository
+CustomerRepository
+
+IOrderRepository
+OrderRepository
+```
+
+Əsas metodlar:
+
+```text
+GetByIdAsync()
+GetAllAsync()
+AddAsync()
+UpdateAsync()
+DeleteAsync()
+```
+
+İstəyə görə Generic Repository də əlavə edə bilərsiniz:
+
+```text
+IGenericRepository<T>
+GenericRepository<T>
+```
+
+---
+
+# ⚙️ 7. Service Layer
+
+Service layer yaradın:
+
+```text
+IProductService
+ProductService
+
+ICategoryService
+CategoryService
+
+ICustomerService
+CustomerService
+
+IOrderService
+OrderService
+```
+
+Business logic Service Layer-də yerləşməlidir.
+
+Repository daxilində business logic yazmayın.
+
+---
+
+# 🍕 8. Product CRUD
+
+Product üçün tam CRUD hazırlayın:
+
+```text
+Create
+Get All
+Get By Id
+Update
+Delete
+```
+
+Product yaradılarkən:
+
+- Name boş ola bilməz
+- Price 0-dan böyük olmalıdır
+- Stock mənfi ola bilməz
+- Category mövcud olmalıdır
+
+---
+
+# 🔎 9. Product Filtering
+
+Product-lər üçün aşağıdakı filter-ləri dəstəkləyin:
+
+```text
+categoryId
+minPrice
+maxPrice
+search
+```
+
+Məsələn:
+
+```text
+categoryId = 2
+minPrice = 10
+maxPrice = 50
+search = pizza
+```
+
+---
+
+# ↕️ 10. Sorting
+
+Aşağıdakı sort seçimlərini əlavə edin:
+
+```text
+Price Ascending
+Price Descending
+Name Ascending
+Name Descending
+```
+
+---
+
+# 📄 11. Pagination
+
+Product-lər üçün pagination yaradın.
+
+Məsələn:
+
+```text
+page = 2
+pageSize = 10
+```
+
+Nəticədə yalnız həmin səhifənin məlumatları qaytarılmalıdır.
+
+Response-da aşağıdakı məlumatların olması tövsiyə olunur:
+
+```text
+Items
+Page
+PageSize
+TotalCount
+TotalPages
+```
+
+---
+
+# 🧠 12. LINQ Tasks
+
+Database-də minimum **30 Product** yaradın.
+
+Aşağıdakı LINQ query-ləri yazın:
+
+### Task 1
+
+Qiyməti 10-dan böyük olan məhsulları tapın.
+
+### Task 2
+
+Stock-u 0 olan məhsulları tapın.
+
+### Task 3
+
+Ən bahalı 5 məhsulu tapın.
+
+### Task 4
+
+Ən ucuz 5 məhsulu tapın.
+
+### Task 5
+
+Adında `"pizza"` keçən məhsulları tapın.
+
+### Task 6
+
+Category-yə görə Product sayını hesablayın.
+
+### Task 7
+
+Orta Product qiymətini hesablayın.
+
+### Task 8
+
+Ən bahalı Product-u tapın.
+
+### Task 9
+
+Hər Category üçün:
+
+```text
+CategoryName
+ProductCount
+AveragePrice
+```
+
+qaytarın.
+
+### Task 10
+
+Yalnız lazım olan məlumatları `Select()` istifadə edərək qaytarın.
+
+---
+
+# 🛒 13. Order Sistemi
+
+Customer yeni Order yarada bilməlidir.
+
+Məsələn:
+
+```text
+CustomerId = 1
+
+Products:
+
+ProductId = 5
+Quantity = 2
+
+ProductId = 8
+Quantity = 1
+
+ProductId = 10
+Quantity = 3
+```
+
+Backend aşağıdakı işləri özü görməlidir:
+
+1. Customer mövcuddurmu?
+2. Product-lar mövcuddurmu?
+3. Stock kifayətdirmi?
+4. Product qiymətlərini database-dən götürün.
+5. Order yaradın.
+6. OrderItem yaradın.
+7. UnitPrice-i database-dəki qiymətdən götürün.
+8. TotalAmount hesablayın.
+9. Stock-u azaldın.
+
+---
+
+# 💰 14. Order Total
+
+Məsələn:
+
+```text
+Pizza     12 AZN × 2 = 24 AZN
+Burger     8 AZN × 1 = 8 AZN
+Cola       2 AZN × 3 = 6 AZN
+```
+
+Nəticə:
+
+```text
+Total = 38 AZN
+```
+
+⚠️ `TotalAmount` client tərəfindən göndərilməməlidir.
+
+Backend özü hesablamalıdır.
+
+---
+
+# 📦 15. Stock Management
+
+Order yaradılarkən Product stock-u azaldılmalıdır.
+
+Məsələn:
+
+```text
+Stock = 10
+Quantity = 3
+```
+
+Order-dan sonra:
+
+```text
+Stock = 7
+```
+
+Əgər:
+
+```text
+Stock = 2
+Quantity = 5
+```
+
+olarsa order yaradılmamalıdır.
+
+Müvafiq exception qaytarılmalıdır.
+
+---
+
+# 🔄 16. Order Status
+
+Order status dəyişdirilməsi üçün business logic yazın.
+
+Normal flow:
+
+```text
+Pending
+   ↓
+Preparing
+   ↓
+Ready
+   ↓
+Completed
+```
+
+`Completed` olan Order yenidən `Pending` vəziyyətinə qaytarıla bilməz.
+
+`Cancelled` üçün də uyğun business rule yaradın.
+
+---
+
+# 🔐 17. Transaction
+
+Order yaradılarkən bütün əməliyyatlar transaction daxilində aparılmalıdır.
+
+Məsələn:
+
+```text
+Create Order
+      ↓
+Create OrderItems
+      ↓
+Decrease Stock
+      ↓
+Calculate Total
+      ↓
+Save Changes
+```
+
+Əməliyyatlardan biri uğursuz olarsa, bütün dəyişikliklər rollback edilməlidir.
+
+---
+
+# 🔗 18. Order Details
+
+Bir Order haqqında məlumat tələb edildikdə:
+
+```text
+Order Id
+Customer
+Order Date
+Status
+Products
+Quantity
+UnitPrice
+TotalAmount
+```
+
+qaytarılmalıdır.
+
+Məsələn:
+
+```text
+Order Id: 15
+Customer: Ali Veli
+Status: Preparing
+
+Pizza       x2    24 AZN
+Burger      x1     8 AZN
+Cola        x3     6 AZN
+
+Total: 38 AZN
+```
+
+Burada `Include()` / `ThenInclude()` və ya `Select()` projection istifadə edin.
+
+---
+
+# 🔄 19. Async / Await
+
+Database ilə əlaqəli bütün əməliyyatlar asynchronous olmalıdır.
+
+Məsələn:
+
+```text
+ToListAsync()
+FirstOrDefaultAsync()
+SingleOrDefaultAsync()
+AnyAsync()
+CountAsync()
+SaveChangesAsync()
+```
+
+istifadə edin.
+
+---
+
+# 💉 20. Dependency Injection
+
+Aşağıdakı dependency-ləri DI ilə qeydiyyatdan keçirin:
+
+```text
+DbContext
+Repositories
+Services
+```
+
+Constructor Injection istifadə edin.
+
+Service daxilində:
+
+```text
+new ProductRepository(...)
+```
+
+kimi manual object creation etməyin.
+
+---
+
+# ❌ 21. Exception Handling
+
+Aşağıdakı custom exception-ları yaratmağınız tövsiyə olunur:
+
+```text
+NotFoundException
+ValidationException
+InsufficientStockException
+InvalidOrderStatusException
+```
+
+Məsələn:
+
+```text
+Product not found
+Customer not found
+Category not found
+Insufficient stock
+Invalid order status
+```
+
+və s.
+
+---
+
+# 🗑️ 22. Soft Delete
+
+Product silinəndə database-dən fiziki olaraq silinməməlidir.
+
+Əvəzinə:
+
+```text
+IsActive = false
+```
+
+edilməlidir.
+
+Normal Product query-lərində yalnız:
+
+```text
+IsActive == true
+```
+
+olan məhsullar göstərilməlidir.
+
+Əlavə olaraq deleted products üçün ayrıca query yaradıla bilər.
+
+---
+
+# 📐 23. Project Structure
+
+Layihəni aşağıdakı struktura yaxın qurun:
+
+```text
+RestaurantManagement
+│
+├── Domain
+│   ├── Entities
+│   ├── Enums
+│   └── Exceptions
+│
+├── Application
+│   ├── DTOs
+│   ├── Interfaces
+│   └── Services
+│
+├── Infrastructure
+│   ├── Data
+│   │   └── AppDbContext
+│   └── Repositories
+│
+└── Presentation
+```
+
+---
+
+# ⭐ Bonus Tasks
+
+Əsas taskları bitirənlər əlavə olaraq:
+
+### Bonus 1
+
+Global Exception Handler əlavə edin.
+
+### Bonus 2
+
+FluentValidation istifadə edin.
+
+### Bonus 3
+
+AutoMapper əlavə edin.
+
+### Bonus 4
+
+Pagination üçün reusable generic response yaradın:
+
+```text
+PagedResult<T>
+```
+
+### Bonus 5
+
+Repository-də specification/filter məntiqi tətbiq edin.
+
+### Bonus 6
+
+Unit Test yazın:
+
+```text
+ProductService
+OrderService
+```
+
+üçün ən azı bir neçə test.
+
+---
+
+# ✅ Requirements
+
+Layihədə aşağıdakılar mütləq istifadə olunmalıdır:
+
+- [ ] C# OOP
+- [ ] Interfaces
+- [ ] LINQ
+- [ ] Async/Await
+- [ ] EF Core
+- [ ] SQL Server
+- [ ] Code First
+- [ ] Migrations
+- [ ] Relationships
+- [ ] DTO
+- [ ] Repository
+- [ ] Service Layer
+- [ ] Dependency Injection
+- [ ] CRUD
+- [ ] Filtering
+- [ ] Sorting
+- [ ] Pagination
+- [ ] Order Business Logic
+- [ ] Stock Management
+- [ ] Transaction
+- [ ] Exception Handling
+- [ ] Soft Delete
+
+---
+
+# 🎯 Final Goal
+
+Task tamamlandıqda sistem aşağıdakı axını dəstəkləməlidir:
+
+```text
+Customer
+   ↓
+Create Order
+   ↓
+Select Products
+   ↓
+Check Stock
+   ↓
+Calculate Total
+   ↓
+Create OrderItems
+   ↓
+Decrease Stock
+   ↓
+Save Transaction
+   ↓
+Order Created
+```
+
+Bu layihə tamamlandıqdan sonra **ASP.NET Core MVC** mərhələsinə keçə bilərsiniz.
