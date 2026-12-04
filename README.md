@@ -559,6 +559,7 @@ Property-lər:
 - UnitPrice
 - TotalPrice
 - SaleDate
+- SaleStatus
 - CustomerName
 
 Qeyd: Sale daxilində ProductId olmayacaq. ProductName və UnitPrice satış zamanı ayrıca saxlanılacaq.
