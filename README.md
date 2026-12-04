@@ -447,320 +447,251 @@ olan Product-lar göstərilməlidir.
 .
 YENI TASKKK
 
-# TaskFlow – Tapşırıq İdarəetmə Sistemi
+# StockMaster – Məhsul və Anbar İdarəetmə Sistemi
 
 ## 1. Layihənin məqsədi
 
-TaskFlow istifadəçilərin layihələr yaratdığı, tapşırıqlar təyin etdiyi, iş prosesini izlədiyi və idarə etdiyi ASP.NET Core MVC əsaslı sistemdir.
+StockMaster məhsulların idarə olunması, anbar sayının izlənilməsi, qiymətlərin yenilənməsi və satış əməliyyatlarının qeydiyyatı üçün hazırlanmış ASP.NET Core MVC layihəsidir.
 
-Sistemin əsas məqsədi real şirkət layihələrində istifadə olunan Backend məntiqini praktiki şəkildə öyrənməkdir.
+Layihədə heç bir Database istifadə edilməyəcək.
 
-**Vacib:** Layihədə heç bir Database istifadə edilməməlidir.
+Bütün məlumatlar In-Memory Storage vasitəsilə saxlanılacaq.
 
-Bütün məlumatlar `List<T>` vasitəsilə yaddaşda saxlanılmalıdır.
+Entity-lər arasında heç bir əlaqə olmayacaq.
 
 ---
 
-# 2. İstifadə olunacaq texnologiyalar
+## 2. Texnologiyalar
 
 - C#
 - ASP.NET Core MVC
 - Dependency Injection
 - LINQ
-- Data Annotations
 - DTO
 - ViewModel
-- Service Layer
-- Interface
+- Data Annotations
+- Bootstrap 5
 - In-Memory Storage
 
 ---
 
-# 3. Layihənin arxitekturası
-
-Aşağıdakı qovluq strukturunu yarat:
+## 3. Layihənin strukturu
 
 ```text
-TaskFlow/
+StockMaster/
 │
 ├── Controllers/
-│   ├── UserController.cs
-│   ├── ProjectController.cs
-│   └── TaskController.cs
+│   ├── ProductController.cs
+│   ├── CategoryController.cs
+│   └── SaleController.cs
 │
 ├── Models/
-│   ├── User.cs
-│   ├── Project.cs
-│   ├── TaskItem.cs
-│   ├── Comment.cs
-│   └── Category.cs
+│   ├── Product.cs
+│   ├── Category.cs
+│   └── Sale.cs
 │
 ├── DTOs/
-│   ├── User/
-│   ├── Project/
-│   └── Task/
+│   ├── Product/
+│   ├── Category/
+│   └── Sale/
 │
 ├── ViewModels/
+│   └── DashboardViewModel.cs
 │
 ├── Services/
 │   ├── Interfaces/
-│   │   ├── IUserService.cs
-│   │   ├── IProjectService.cs
-│   │   └── ITaskService.cs
+│   │   ├── IProductService.cs
+│   │   ├── ICategoryService.cs
+│   │   └── ISaleService.cs
 │   │
-│   ├── UserService.cs
-│   ├── ProjectService.cs
-│   └── TaskService.cs
+│   ├── ProductService.cs
+│   ├── CategoryService.cs
+│   └── SaleService.cs
 │
 ├── Storage/
 │   └── InMemoryDatabase.cs
 │
 ├── Views/
+│   ├── Product/
+│   ├── Category/
+│   ├── Sale/
+│   ├── Dashboard/
+│   └── Shared/
 │
 └── Program.cs
 ```
-
-Bu strukturu ehtiyaca uyğun genişləndirə bilərsən.
 
 ---
 
 # 4. Entity-lər
 
-## 4.1 User (İstifadəçi)
-
-Aşağıdakı property-ləri yarat:
-
-- Id
-- FirstName
-- LastName
-- Email
-- Password
-- Role
-- CreatedAt
-- IsActive
-
-İstifadəçi rolları:
-
-- Admin
-- ProjectManager
-- Developer
-
-## 4.2 Project (Layihə)
+## 4.1 Product
 
 Property-lər:
 
 - Id
 - Name
 - Description
-- StartDate
-- EndDate
-- ManagerId
-- CreatedAt
-- IsActive
-
-## 4.3 TaskItem (Tapşırıq)
-
-Property-lər:
-
-- Id
-- Title
-- Description
-- ProjectId
-- AssignedUserId
-- CategoryId
-- Priority
-- Status
-- DueDate
+- Price
+- Stock
+- Brand
 - CreatedAt
 - UpdatedAt
 - IsActive
 
-## 4.4 Category (Kateqoriya)
+## 4.2 Category
 
 Property-lər:
 
 - Id
 - Name
 - Description
+- CreatedAt
 - IsActive
 
-## 4.5 Comment (Şərh)
+## 4.3 Sale
 
 Property-lər:
 
 - Id
-- Content
-- TaskId
-- UserId
-- CreatedAt
-- IsActive
+- ProductName
+- Quantity
+- UnitPrice
+- TotalPrice
+- SaleDate
+- CustomerName
+
+Qeyd: Sale daxilində ProductId olmayacaq. ProductName və UnitPrice satış zamanı ayrıca saxlanılacaq.
 
 ---
 
-# 5. Enum-lar
+# 5. Enum
 
-Aşağıdakı Enum-ları yarat.
+## SaleStatus
 
-### UserRole
-
-- Admin
-- ProjectManager
-- Developer
-
-### TaskStatus
-
-- Todo
-- InProgress
-- InReview
+- Pending
 - Completed
 - Cancelled
 
-### TaskPriority
+---
 
-- Low
-- Medium
-- High
-- Critical
+# 6. Product Management
+
+Aşağıdakı funksiyaları reallaşdır:
+
+- Yeni məhsul yaratmaq.
+- Bütün məhsulları göstərmək.
+- ID ilə məhsul tapmaq.
+- Məhsulu redaktə etmək.
+- Məhsulu deaktiv etmək.
+- Məhsulun qiymətini dəyişmək.
+- Məhsulun stokunu yeniləmək.
+- Məhsulları adına görə axtarmaq.
+- Məhsulları markasına görə filter etmək.
+- Yalnız aktiv məhsulları göstərmək.
+- Stoku 0 olan məhsulları göstərmək.
+- Qiymətə görə sıralamaq.
+- Stoka görə sıralamaq.
+
+### Validation
+
+- Məhsulun adı boş ola bilməz.
+- Qiymət 0-dan böyük olmalıdır.
+- Stock mənfi ola bilməz.
+- Brand boş ola bilməz.
 
 ---
 
-# 6. Funksional tələblər
-
-## 6.1 İstifadəçi idarəetməsi
+# 7. Category Management
 
 Aşağıdakı funksiyaları reallaşdır:
-
-- Yeni istifadəçi yaratmaq.
-- Bütün istifadəçiləri göstərmək.
-- ID vasitəsilə istifadəçi tapmaq.
-- İstifadəçi məlumatlarını yeniləmək.
-- İstifadəçini deaktiv etmək.
-- Ad, soyad və email vasitəsilə axtarış etmək.
-- İstifadəçiləri rollarına görə filter etmək.
-- Yalnız aktiv istifadəçiləri göstərmək.
-
-### Validation qaydaları
-
-- FirstName boş ola bilməz.
-- LastName boş ola bilməz.
-- Email düzgün formatda olmalıdır.
-- Email unikal olmalıdır.
-- Password minimum 8 simvoldan ibarət olmalıdır.
-
-## 6.2 Layihə idarəetməsi
-
-Aşağıdakı funksiyaları reallaşdır:
-
-- Yeni layihə yaratmaq.
-- Bütün layihələri göstərmək.
-- ID ilə layihə tapmaq.
-- Layihəni yeniləmək.
-- Layihəni deaktiv etmək.
-- Layihə adına görə axtarış etmək.
-- ManagerId vasitəsilə filter etmək.
-- Müəyyən ProjectManager-ə aid layihələri göstərmək.
-- Layihəyə aid bütün tapşırıqları göstərmək.
-
-### Business Logic qaydaları
-
-- Layihənin adı boş ola bilməz.
-- EndDate, StartDate-dən əvvəl ola bilməz.
-- Manager mövcud və aktiv olmalıdır.
-- Yalnız Admin və ProjectManager layihələri idarə edə bilər.
-- Tamamlanmamış tapşırıqları olan layihə deaktiv edilə bilməz.
-
-## 6.3 Tapşırıq idarəetməsi
-
-Aşağıdakı funksiyaları reallaşdır:
-
-- Yeni tapşırıq yaratmaq.
-- Bütün tapşırıqları göstərmək.
-- ID ilə tapşırıq tapmaq.
-- Tapşırığı yeniləmək.
-- Tapşırığı deaktiv etmək.
-- Tapşırığı istifadəçiyə təyin etmək.
-- Tapşırığın statusunu dəyişmək.
-- Tapşırığın prioritetini dəyişmək.
-- Müəyyən istifadəçiyə təyin olunmuş tapşırıqları göstərmək.
-- Layihəyə aid tapşırıqları göstərmək.
-- Vaxtı keçmiş tapşırıqları göstərmək.
-- Tamamlanmış tapşırıqları göstərmək.
-- Başlığa görə tapşırıq axtarmaq.
-
-### Business Logic qaydaları
-
-- Task Title boş ola bilməz.
-- DueDate yaradılma tarixindən əvvəl ola bilməz.
-- Project mövcud və aktiv olmalıdır.
-- AssignedUser mövcud və aktiv olmalıdır.
-- Cancelled statusunda olan tapşırıq Completed edilə bilməz.
-- Completed tapşırıq yenidən InProgress edilə bilməz, əvvəlcə yenidən açılmalıdır.
-- Yalnız Admin və ProjectManager tapşırıq təyin edə bilər.
-- Developer yalnız özünə təyin edilmiş tapşırıqların statusunu dəyişə bilər.
-
-## 6.4 Kateqoriya idarəetməsi
 
 - Yeni kateqoriya yaratmaq.
 - Bütün kateqoriyaları göstərmək.
 - ID ilə kateqoriya tapmaq.
-- Kateqoriyanı yeniləmək.
+- Kateqoriyanı redaktə etmək.
 - Kateqoriyanı deaktiv etmək.
-- Kateqoriya adına görə axtarış etmək.
+- Kateqoriyaya görə axtarış etmək.
 
-### Qaydalar
+### Validation
 
-- Kateqoriya adı unikal olmalıdır.
-- Aktiv tapşırıqlarda istifadə olunan kateqoriya deaktiv edilə bilməz.
-
-## 6.5 Şərh idarəetməsi
-
-- Tapşırığa şərh əlavə etmək.
-- Tapşırığın bütün şərhlərini göstərmək.
-- Şərhi yeniləmək.
-- Şərhi silmək.
-- Müəyyən istifadəçinin yazdığı şərhləri göstərmək.
-
-### Qaydalar
-
-- Şərh boş ola bilməz.
-- Şərhi yalnız müəllifi və ya Admin dəyişə və silə bilər.
-- Şərh mövcud tapşırığa aid olmalıdır.
+- Kateqoriya adı boş ola bilməz.
+- Eyni adda iki aktiv kateqoriya yaratmaq olmaz.
 
 ---
 
-# 7. Axtarış, Filter, Sorting və Pagination
+# 8. Sale Management
 
-Tapşırıqlar üçün geniş axtarış və sıralama sistemi yarat.
+Aşağıdakı funksiyaları reallaşdır:
 
-## Filter
+- Yeni satış yaratmaq.
+- Bütün satışları göstərmək.
+- ID ilə satış tapmaq.
+- Satışı ləğv etmək.
+- Satışları tarixə görə filter etmək.
+- Satışları qiymətə görə sıralamaq.
+- Tamamlanmış satışları göstərmək.
+- Ləğv edilmiş satışları göstərmək.
+- Müştəri adına görə axtarış etmək.
 
-Tapşırıqları aşağıdakılara görə filter et:
+### Business Logic
 
-- Status
-- Priority
-- AssignedUserId
-- ProjectId
-- CategoryId
-- DueDate
+- Quantity 0-dan böyük olmalıdır.
+- UnitPrice 0-dan böyük olmalıdır.
+- TotalPrice avtomatik hesablanmalıdır.
+- CustomerName boş ola bilməz.
+- Ləğv edilmiş satış yenidən tamamlanmış hesab edilməməlidir.
 
-## Sorting
+TotalPrice hesablanması:
 
-Tapşırıqları aşağıdakılara görə sırala:
+TotalPrice = Quantity * UnitPrice
 
-- CreatedAt
-- DueDate
-- Priority
-- Title
+Qeyd: Satış yaradılarkən məhsulun adı və qiyməti istifadəçi tərəfindən daxil ediləcək. Məhsul ilə satış arasında əlaqə yaradılmayacaq.
 
-Həm artan, həm də azalan sıralama dəstəklənməlidir.
+---
 
-## Search
+# 9. Dashboard
 
-Tapşırıqları Title və Description vasitəsilə axtarmaq mümkün olmalıdır.
+Dashboard aşağıdakı statistikaları göstərməlidir:
 
-## Pagination
+- Ümumi məhsul sayı.
+- Aktiv məhsulların sayı.
+- Deaktiv məhsulların sayı.
+- Ümumi kateqoriya sayı.
+- Ümumi satış sayı.
+- Tamamlanmış satış sayı.
+- Ləğv edilmiş satış sayı.
+- Ümumi satış məbləği.
+- Stoku bitmiş məhsulların sayı.
 
-Aşağıdakı məlumatları qaytar:
+Bütün məlumatları DashboardViewModel vasitəsilə View-ə ötür.
+
+---
+
+# 10. Search, Filter, Sorting və Pagination
+
+Bütün məhsullar üçün aşağıdakı imkanları yarat:
+
+### Search
+- Məhsul adına görə axtarış.
+- Marka adına görə axtarış.
+
+### Filter
+- Aktiv və deaktiv məhsullar.
+- Minimum və maksimum qiymət.
+- Stok vəziyyəti.
+
+### Sorting
+- Ada görə A-Z.
+- Ada görə Z-A.
+- Qiymət artan.
+- Qiymət azalan.
+- Stok artan.
+- Stok azalan.
+
+### Pagination
+
+Aşağıdakı property-lərdən istifadə et:
 
 - PageNumber
 - PageSize
@@ -769,137 +700,134 @@ Aşağıdakı məlumatları qaytar:
 - HasPreviousPage
 - HasNextPage
 
-Nümunə:
+---
 
-```text
-GET /Task/Index?pageNumber=1&pageSize=10
-```
+# 11. Arxitektura tələbləri
+
+1. Controller daxilində Business Logic yazma.
+2. Business Logic Service daxilində olmalıdır.
+3. Hər Service üçün Interface yarat.
+4. Dependency Injection istifadə et.
+5. Create və Update əməliyyatlarında DTO istifadə et.
+6. Lazım olan yerlərdə ViewModel istifadə et.
+7. Data Annotations tətbiq et.
+8. ModelState.IsValid yoxlaması apar.
+9. LINQ istifadə et.
+10. Kod təkrarından qaç.
+11. Repository Pattern istifadə etmək məcburi deyil.
+12. Database və Entity Framework istifadə etmək olmaz.
 
 ---
 
-# 8. Dashboard və statistika
+# 12. InMemoryDatabase
 
-Sistem üçün Dashboard funksionallığı yarat.
+InMemoryDatabase class-ı yarat.
 
-Dashboard aşağıdakı məlumatları göstərməlidir:
+Aşağıdakı kolleksiyaları saxla:
 
-- Ümumi istifadəçi sayı.
-- Ümumi layihə sayı.
-- Ümumi tapşırıq sayı.
-- Tamamlanmış tapşırıqlar.
-- Gözləyən tapşırıqlar.
-- Davam edən tapşırıqlar.
-- Vaxtı keçmiş tapşırıqlar.
-- Prioritetlərə görə tapşırıq sayı.
-- Statuslara görə tapşırıq sayı.
-
-Bu məlumatları View-ə ötürmək üçün DashboardViewModel yarat.
-
----
-
-# 9. Arxitektura tələbləri
-
-Aşağıdakı qaydalar məcburidir:
-
-1. Controller daxilində Business Logic yazılmamalıdır.
-2. Bütün Business Logic Service daxilində olmalıdır.
-3. Hər Service üçün Interface yaradılmalıdır.
-4. Dependency Injection istifadə edilməlidir.
-5. Create və Update əməliyyatlarında DTO istifadə edilməlidir.
-6. Lazım olan yerlərdə ViewModel istifadə edilməlidir.
-7. Data Annotations ilə Validation tətbiq edilməlidir.
-8. Controller daxilində ModelState.IsValid yoxlanılmalıdır.
-9. Search, Filter və Sorting üçün LINQ istifadə edilməlidir.
-10. Dəyişən və metod adları aydın olmalıdır.
-11. Təkrarlanan kodlardan qaçılmalıdır.
-12. Entity Framework və Database istifadə edilməməlidir.
-
----
-
-# 10. In-Memory Storage
-
-InMemoryDatabase adlı class yarat.
-
-Bu class aşağıdakı List-ləri saxlamalıdır:
-
-- List<User>
-- List<Project>
-- List<TaskItem>
+- List<Product>
 - List<Category>
-- List<Comment>
+- List<Sale>
 
-### Tələblər
+Tələblər:
 
-- Layihə başladıqda nümunə məlumatlar əlavə edilməlidir.
-- ID-lər unikal olmalıdır.
-- ID-lər int tipində və ardıcıl artırılmalıdır.
-- Bütün Service-lər eyni məlumat kolleksiyalarından istifadə etməlidir.
-- Storage Dependency Injection vasitəsilə Singleton kimi qeydiyyatdan keçirilməlidir.
-- Proqram yenidən başladıqda məlumatların itməsinə icazə verilir.
+- Başlanğıc məlumatları əlavə et.
+- Hər Entity üçün ID unikal olsun.
+- ID-lər ardıcıl artsın.
+- Bütün Service-lər eyni Storage-dan istifadə et.
+- Dependency Injection vasitəsilə Singleton qeydiyyatı apar.
+- Proqram bağlandıqda məlumatların silinməsi problem deyil.
 
 ---
 
-# 11. Əlavə çətinliklər (Bonus)
+# 13. MVC Views
 
-Əsas funksiyaları bitirdikdən sonra aşağıdakıları reallaşdır:
+Hər bölmə üçün aşağıdakı səhifələri yarat:
 
-- NotFound üçün Custom Exception yarat.
-- Mərkəzləşdirilmiş Exception Handling tətbiq et.
+## Product Views
+
+- Index.cshtml
+- Create.cshtml
+- Edit.cshtml
+- Details.cshtml
+
+## Category Views
+
+- Index.cshtml
+- Create.cshtml
+- Edit.cshtml
+- Details.cshtml
+
+## Sale Views
+
+- Index.cshtml
+- Create.cshtml
+- Details.cshtml
+
+## Dashboard Views
+
+- Index.cshtml
+
+### MVC tələbləri
+
+- Bootstrap 5 ilə Admin Panel yarat.
+- Formlar vasitəsilə məlumat əlavə et.
+- Validation xətalarını istifadəçiyə göstər.
+- Məhsulları HTML Table daxilində göstər.
+- Search və Filter üçün form yarat.
+- Pagination düymələri əlavə et.
+- Silmə əvəzinə deaktiv etmə funksiyasından istifadə et.
+
+---
+
+# 14. Bonus tapşırıqlar
+
+Əsas layihəni bitirdikdən sonra:
+
+- Custom Exception yarat.
+- Global Exception Handling əlavə et.
+- Custom Validation Attribute yaz.
 - Generic Pagination Response yarat.
-- Təkrar istifadə edilə bilən Sorting mexanizmi qur.
-- Custom Validation Attribute yarat.
-- Task Activity History əlavə et.
-- Tamamlanmamış tapşırıqları olan istifadəçinin deaktiv edilməsinin qarşısını al.
-- Tamamlanmış tapşırıqlar əsasında Project Progress hesabla.
+- Unit Test yaz.
 - Async Service metodları yarat.
-- xUnit və Moq ilə Unit Test yaz.
+- Dashboard üçün qrafiklər əlavə et.
 
 ---
 
-# 12. Məhdudiyyətlər
-
-- Database istifadə etmək olmaz.
-- Entity Framework istifadə etmək olmaz.
-- Repository Pattern məcburi deyil.
-- Xarici API istifadə etmək olmaz.
-- Authentication Framework məcburi deyil.
-- Frontend Framework məcburi deyil.
-
-Əsas diqqət Backend arxitekturasına və Business Logic-ə yönəldilməlidir.
-
----
-
-# 13. Qiymətləndirmə
+# 15. Qiymətləndirmə
 
 | Bölmə | Bal |
 |---|---:|
 | Entity dizaynı | 5 |
-| User Management | 10 |
-| Project Management | 15 |
-| Task Management | 20 |
-| Category və Comment Management | 10 |
-| Filter, Sorting, Pagination | 10 |
+| Product Management | 20 |
+| Category Management | 10 |
+| Sale Management | 15 |
+| Search, Filter, Sorting | 10 |
+| Pagination | 10 |
 | Dashboard | 5 |
-| Service Architecture və DI | 10 |
-| Validation və Business Logic | 10 |
-| Kod keyfiyyəti | 5 |
+| MVC Views | 10 |
+| Service + Interface + DI | 10 |
+| Validation və Code Quality | 5 |
 | **Cəmi** | **100** |
 
 ---
 
-# 14. Layihənin yekun məqsədi
+# 16. Layihənin yekun məqsədi
 
-Bu layihəni tamamladıqdan sonra aşağıdakı mövzuları praktiki şəkildə mənimsəmiş olmalısan:
+Layihəni bitirdikdən sonra aşağıdakı mövzuları praktiki şəkildə mənimsəmiş olmalısan:
 
-- OOP
-- MVC Architecture
-- Dependency Injection
-- SOLID Principles
-- Service Layer
+- ASP.NET Core MVC
+- Controller və Action
+- Razor Views
+- Model Binding
 - DTO və ViewModel
+- Dependency Injection
+- Service Layer
+- Interface
 - LINQ
-- Business Logic
-- Data Validation
-- In-Memory Data Management
+- CRUD
+- Validation
+- Search və Pagination
+- In-Memory Storage
 
-**Əsas məqsəd sürətli kod yazmaq deyil, təmiz, oxunaqlı və genişləndirilə bilən Backend sistemi qurmaqdır.**
+**Əsas məqsəd:** Database və mürəkkəb Entity əlaqələri olmadan tam işlək ASP.NET Core MVC Backend layihəsi yaratmaq.
